@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Puhelinluettelo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <div id="container">
+      <h1>Puhelinluettelo</h1>
+
+      <table border="1" id="taulukko">
+        <tr>
+          <th>ID</th>
+          <th>Nimi</th>
+          <th>Puhelin</th>
+          <th>Muokkaa</th>
+        </tr>
+      </table>
+    </div>
+
+    <script>
+      function muokkaa(id) {
+        window.location = "lomake.html?id=" + id;
+      }
+
+      $(document).ready(function () {
+        $.getJSON("http://localhost:3000/data", function (data) {
+          $.each(data, function (i, henkilo) {
+            $("#taulukko").append(
+              "<tr>" +
+                "<td>" +
+                henkilo.id +
+                "</td>" +
+                "<td>" +
+                henkilo.nimi +
+                "</td>" +
+                "<td>" +
+                henkilo.puhelin +
+                "</td>" +
+                '<td><button onclick="muokkaa(' +
+                henkilo.id +
+                ')">Muokkaa</button></td>' +
+                "</tr>",
+            );
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

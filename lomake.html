@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Muokkaa puhelinnumeroa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <div id="container">
+      <h1>Muokkaa puhelinnumeroa</h1>
+
+      <p>
+        <a href="luettelo.html">Takaisin luetteloon</a>
+      </p>
+
+      <p>
+        Nimi:<br />
+        <input type="text" id="nimi" readonly />
+      </p>
+
+      <p>
+        Puhelin:<br />
+        <input type="text" id="puhelin" />
+      </p>
+
+      <p>
+        <button id="tallenna">Tallenna</button>
+      </p>
+
+      <p id="tulos"></p>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        const params = new URLSearchParams(window.location.search);
+        const valittuId = params.get("id");
+
+        $.getJSON("http://localhost:3000/data", function (data) {
+          const henkilo = data.find(function (h) {
+            return h.id == valittuId;
+          });
+
+          if (henkilo) {
+            $("#nimi").val(henkilo.nimi);
+            $("#puhelin").val(henkilo.puhelin);
+          }
+        });
+
+        $("#tallenna").click(function () {
+          const uusiNumero = $("#puhelin").val();
+
+          fetch("http://localhost:3000/data/" + valittuId, {
+            method: "PUT",
+            headers: {
+              "content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              puhelin: uusiNumero,
+            }),
+          })
+            .then(function (response) {
+              return response.json();
+            })
+            .then(function (data) {
+              $("#tulos").text("Tallennettu!");
+            })
+            .catch(function (error) {
+              $("#tulos").text("Tallennus epäonnistui.");
+            });
+        });
+      });
+    </script>
+  </body>
+</html>

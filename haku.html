@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hae puhelinnumero</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        $("#hae").click(function () {
+          let nimi = $("#nimi").val();
+          $.getJSON("http://localhost:3000/data/" + nimi, function (henkilo) {
+            if (henkilo) {
+              $("#puhelin").val(henkilo.puhelin);
+              $("#tulos").text("Henkilö löytyi");
+            } else {
+              $("#puhelin").val("");
+              $("#tulos").text("Henkilöä ei löytynyt");
+            }
+          }).fail(function () {
+            $("#puhelin").val("");
+            $("#tulos").text("Henkilöä ei löytynyt");
+          });
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <div id="container">
+      <h1>Hae puhelinnumero</h1>
+      <p>
+        <a href="index.html">Takaisin pääsivulle</a>
+      </p>
+
+      <p>
+        Syötä nimi:
+        <input type="text" id="nimi" />
+      </p>
+      <p>
+        Puhelin:
+        <input type="text" id="puhelin" readonly />
+      </p>
+      <p>
+        <button id="hae">Hae</button>
+      </p>
+      <p id="tulos"></p>
+    </div>
+  </body>
+</html>
